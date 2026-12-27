@@ -51,3 +51,15 @@
 ```
 
 `kind` 可取 text、image、model 或 battle。有 tool 字段时调用 stdio MCP 工具，否则向 CLI 的标准输入发送一个 JSON 对象。两者均收到 kind、model、prompt、brief、reference、output_dir。返回值可用 MCP structuredContent 或首个文本块。图片和外部模型可返回任务目录内的 file，策划和战斗返回相应 JSON。
+
+### Meshy
+
+Meshy 不会默认启用。要使用自己的 Meshy 账号，安装 Python 3，让启动工坊的环境包含 `MESHY_API_KEY`，然后在 `tools.json` 中添加以下接入项。不要把密钥写入 `tools.json`，并将脚本路径替换为本机的绝对路径。
+
+```json
+[
+  {"name":"Meshy","kind":"model","command":"python3","args":["/path/to/op-nova/scripts/meshy-adapter.py"],"models":["latest"]}
+]
+```
+
+在「模型调度」的「3D 建模」中选择 Meshy。接入使用 [Meshy API v2](https://docs.meshy.ai/api/v2)，有参考图时发送参考图，否则发送提示词，结果以 GLB 导入。请求会消耗自己的 Meshy 额度。默认用 `latest` 生成几何体、用 `meshy-7` 生成纹理；可在 `models` 中指定其他几何模型，或通过环境变量 `MESHY_TEXTURE_MODEL` 更换纹理模型。设置 `MESHY_SHOULD_TEXTURE=false` 时只生成几何体。
